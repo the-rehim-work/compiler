@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Code Runner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-slate-100 text-slate-900 flex items-center justify-center p-4">
+    <div class="w-full max-w-6xl">
+        <div class="mb-6 flex items-center justify-between">
+            <div>
+                <h1 class="text-2xl font-semibold text-slate-900">Code Runner (stupid edition)</h1>
+            </div>
+        </div>
+
+        <div id="error-alert"
+            class="hidden mb-4 rounded-md border border-red-300 bg-red-50 text-red-800 px-4 py-3 text-sm flex items-start gap-2">
+            <span class="mt-1 inline-block h-2 w-2 rounded-full bg-red-500"></span>
+            <div>
+                <p class="font-medium">Error</p>
+                <p id="error-message" class="text-xs mt-1"></p>
+            </div>
+            <button id="error-close" class="ml-auto text-xs text-red-700 hover:text-red-900">Close</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="space-y-4">
+                <div class="bg-white border border-slate-200 rounded-xl shadow-sm p-4">
+                    <div class="mb-3 flex items-center gap-3">
+                        <div class="flex-1">
+                            <label for="language" class="block text-xs font-medium text-slate-700 mb-1">Language</label>
+                            <select id="language"
+                                class="w-full rounded-md bg-white border border-slate-300 text-sm text-slate-900 px-3 py-2 focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500">
+                            </select>
+                        </div>
+                        <div class="text-xs text-slate-500">
+                            <span id="status-pill"
+                                class="inline-flex items-center gap-1 rounded-full bg-slate-100 px-3 py-1 border border-slate-200">
+                                <span id="status-dot" class="h-2 w-2 rounded-full bg-slate-400"></span>
+                                <span id="status-text">Idle</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Source code</label>
+                        <div class="relative">
+                            <div id="editor"
+                                class="w-full min-h-[260px] h-[360px] rounded-md bg-white border border-slate-300 overflow-hidden">
+                            </div>
+                            <div
+                                class="pointer-events-none absolute right-2 top-2 text-[10px] uppercase tracking-wide text-slate-400 bg-white/90 px-2 py-0.5 rounded-full border border-slate-200">
+                                Monaco
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="stdin" class="block text-xs font-medium text-slate-700 mb-1">Standard input(optional)</label>
+                        <textarea id="stdin"
+                            class="w-full rounded-md bg-slate-50 border border-slate-300 text-sm text-slate-900 px-3 py-2 font-mono min-h-[80px] resize-y focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500"></textarea>
+                    </div>
+
+                    <div class="flex items-center justify-between">
+                        <button id="run"
+                            class="inline-flex items-center gap-2 rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-500 disabled:opacity-60 disabled:cursor-not-allowed">
+                            <span id="run-spinner"
+                                class="hidden h-4 w-4 border-2 border-indigo-200 border-t-transparent rounded-full animate-spin"></span>
+                            <span id="run-label">Run code</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <div class="bg-white border border-slate-200 rounded-xl shadow-sm p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <h2 class="text-sm font-semibold text-slate-900">Output</h2>
+                        <div class="text-[11px] text-slate-500">
+                            Exit code: <span id="exit-code" class="font-mono text-slate-800">–</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 text-xs">
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="font-medium text-slate-800">Output</span>
+                            </div>
+                            <pre id="output"
+                                class="bg-slate-50 border border-slate-200 rounded-md px-3 py-2 font-mono text-[11px] text-slate-900 min-h-[60px] whitespace-pre-wrap break-words"></pre>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="font-medium text-slate-800">Error</span>
+                            </div>
+                            <pre id="stderr"
+                                class="bg-slate-50 border border-slate-200 rounded-md px-3 py-2 font-mono text-[11px] text-red-700 min-h-[40px] whitespace-pre-wrap break-words"></pre>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="font-medium text-slate-800">Meta</span>
+                            </div>
+                            <pre id="meta"
+                                class="bg-slate-50 border border-slate-200 rounded-md px-3 py-2 font-mono text-[11px] text-slate-700 min-h-[40px] whitespace-pre-wrap break-words"></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.50.0/min/vs/loader.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
